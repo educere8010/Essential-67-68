@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에듀케레 Essential 67-68 영어 분석</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Noto Sans KR', sans-serif;
+  background:#f4f5f7;
+  color:#1a2744;
+  line-height:1.7;
+}
+.container { display:flex; min-height:100vh; }
+
+/* Sidebar */
+.sidebar {
+  width:280px;
+  background:linear-gradient(180deg, #1a2744 0%, #0f1a30 100%);
+  color:#fff;
+  padding:30px 20px;
+  position:fixed;
+  top:0; left:0; height:100vh;
+  overflow-y:auto;
+  z-index:100;
+}
+.sidebar-header {
+  text-align:center;
+  padding-bottom:25px;
+  border-bottom:2px solid #c8a84b;
+  margin-bottom:25px;
+}
+.sidebar-header h1 {
+  font-family:'Playfair Display', serif;
+  font-size:24px;
+  color:#c8a84b;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+.sidebar-header h2 {
+  font-size:13px;
+  color:#fff;
+  font-weight:400;
+  letter-spacing:1px;
+}
+.sidebar-header .academy {
+  margin-top:10px;
+  font-size:12px;
+  color:#c8a84b;
+  font-weight:500;
+  letter-spacing:0.5px;
+}
+.passage-nav { list-style:none; }
+.passage-nav li {
+  padding:14px 16px;
+  margin-bottom:8px;
+  background:rgba(255,255,255,0.05);
+  border-left:3px solid transparent;
+  cursor:pointer;
+  transition:all 0.3s;
+  border-radius:4px;
+  font-size:14px;
+}
+.passage-nav li:hover { background:rgba(200,168,75,0.15); border-left-color:#c8a84b; }
+.passage-nav li.active { background:rgba(200,168,75,0.2); border-left-color:#c8a84b; color:#c8a84b; font-weight:500; }
+.passage-nav li .num {
+  display:inline-block;
+  width:24px; height:24px;
+  background:#c8a84b;
+  color:#1a2744;
+  border-radius:50%;
+  text-align:center;
+  font-weight:700;
+  margin-right:10px;
+  font-size:12px;
+  line-height:24px;
+}
+.sidebar-footer {
+  margin-top:30px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  font-size:11px;
+  color:rgba(255,255,255,0.5);
+  text-align:center;
+  line-height:1.6;
+}
+
+/* Mobile menu toggle */
+.menu-toggle {
+  display:none;
+  position:fixed;
+  top:15px; left:15px;
+  z-index:200;
+  background:#1a2744;
+  color:#c8a84b;
+  border:none;
+  padding:10px 14px;
+  border-radius:6px;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Main content */
+.main {
+  margin-left:280px;
+  padding:40px 50px;
+  flex:1;
+  max-width:1400px;
+}
+.cover {
+  text-align:center;
+  padding:80px 20px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 24px rgba(26,39,68,0.08);
+}
+.cover .label {
+  display:inline-block;
+  background:#c8a84b;
+  color:#1a2744;
+  padding:6px 18px;
+  font-size:13px;
+  letter-spacing:2px;
+  border-radius:20px;
+  margin-bottom:24px;
+  font-weight:700;
+}
+.cover h1 {
+  font-family:'Playfair Display', serif;
+  font-size:56px;
+  color:#1a2744;
+  margin-bottom:12px;
+  letter-spacing:1px;
+}
+.cover h2 {
+  font-size:20px;
+  color:#1a2744;
+  font-weight:400;
+  margin-bottom:36px;
+}
+.cover .academy-name {
+  font-size:22px;
+  color:#c8a84b;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.cover .academy-sub {
+  font-size:14px;
+  color:#666;
+  margin-bottom:30px;
+}
+.cover .description {
+  max-width:600px;
+  margin:30px auto;
+  color:#555;
+  line-height:1.9;
+  font-size:15px;
+}
+.cover .divider {
+  width:80px; height:3px;
+  background:#c8a84b;
+  margin:30px auto;
+}
+
+/* Panel */
+.panel { display:none; }
+.panel.active { display:block; }
+
+.passage-header {
+  background:#fff;
+  padding:30px 36px;
+  border-radius:12px;
+  margin-bottom:24px;
+  box-shadow:0 2px 12px rgba(26,39,68,0.06);
+  border-top:5px solid #c8a84b;
+}
+.passage-header .badge {
+  display:inline-block;
+  background:#1a2744;
+  color:#c8a84b;
+  padding:4px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+.passage-header h2 {
+  font-family:'Playfair Display', serif;
+  font-size:30px;
+  color:#1a2744;
+  margin-bottom:6px;
+}
+.passage-header .ko-title {
+  color:#666;
+  font-size:15px;
+}
+
+/* Tabs */
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:0;
+  background:#fff;
+  padding:10px 10px 0 10px;
+  border-radius:12px 12px 0 0;
+  box-shadow:0 2px 12px rgba(26,39,68,0.06);
+}
+.tab-btn {
+  background:#f4f5f7;
+  border:none;
+  padding:12px 18px;
+  font-size:13px;
+  font-weight:500;
+  color:#666;
+  cursor:pointer;
+  border-radius:8px 8px 0 0;
+  transition:all 0.2s;
+  font-family:inherit;
+  border-bottom:3px solid transparent;
+}
+.tab-btn:hover { background:#e8eaf0; color:#1a2744; }
+.tab-btn.active {
+  background:#1a2744;
+  color:#c8a84b;
+  border-bottom-color:#c8a84b;
+}
+
+.tab-content {
+  background:#fff;
+  padding:36px 40px;
+  border-radius:0 0 12px 12px;
+  box-shadow:0 2px 12px rgba(26,39,68,0.06);
+  margin-bottom:30px;
+}
+.pane { display:none; }
+.pane.active { display:block; animation:fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* Common section heading */
+.section-title {
+  font-size:20px;
+  color:#1a2744;
+  border-bottom:2px solid #c8a84b;
+  padding-bottom:10px;
+  margin-bottom:20px;
+  font-weight:700;
+}
+
+/* Full passage box (전문) */
+.full-passage {
+  background:#fafbfc;
+  border:1px solid #e0e3eb;
+  border-left:5px solid #1a2744;
+  padding:30px 34px;
+  border-radius:6px;
+  font-family:'EB Garamond', serif;
+  font-size:18px;
+  line-height:2.0;
+  color:#222;
+  text-align:justify;
+}
+
+/* Sentence analysis */
+.sent-block { margin-bottom:36px; padding-bottom:24px; border-bottom:1px dashed #d8dce5; }
+.sent-block:last-child { border-bottom:none; }
+.sent-num {
+  display:inline-block;
+  background:#1a2744;
+  color:#c8a84b;
+  width:30px; height:30px;
+  border-radius:50%;
+  text-align:center;
+  font-weight:700;
+  line-height:30px;
+  margin-right:10px;
+  font-size:14px;
+}
+.sent-en {
+  background:#fff;
+  border:1px solid #d8dce5;
+  border-left:4px solid #2E75B6;
+  padding:14px 18px;
+  border-radius:4px;
+  font-family:'EB Garamond', serif;
+  font-size:17px;
+  line-height:1.7;
+  color:#1a2744;
+  margin:10px 0 14px 0;
+}
+.sent-slash {
+  background:#f8f9fb;
+  padding:12px 16px;
+  border-radius:4px;
+  font-family:'EB Garamond', serif;
+  font-size:15px;
+  color:#444;
+  line-height:1.8;
+  margin-bottom:8px;
+}
+.sent-ko {
+  padding:10px 16px;
+  color:#1a2744;
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:14px;
+  background:#fff8e1;
+  border-left:3px solid #c8a84b;
+  border-radius:4px;
+}
+.gram-list { padding-left:8px; }
+.gram-item {
+  margin-bottom:10px;
+  padding:10px 14px;
+  background:#FFF2CC;
+  border-radius:4px;
+  border-left:3px solid #c8a84b;
+  font-size:13.5px;
+  line-height:1.7;
+  color:#7F6000;
+}
+.gram-item .label-name { color:#1a2744; font-weight:700; }
+.gram-item .label-ex { color:#2E75B6; font-style:italic; }
+.gram-item .label-pt { color:#c0392b; font-weight:600; }
+
+/* 핵심단어 */
+.word-list { display:flex; flex-direction:column; gap:10px; }
+.word-item {
+  background:#E2EFDA;
+  border-left:4px solid #375623;
+  padding:14px 18px;
+  border-radius:4px;
+  display:grid;
+  grid-template-columns:180px 1fr 80px 1fr;
+  gap:16px;
+  align-items:center;
+  font-size:14px;
+  color:#375623;
+}
+.word-item .word-en { font-family:'EB Garamond', serif; font-size:17px; font-weight:700; color:#1a2744; }
+.word-item .word-ko { color:#375623; font-weight:500; }
+.word-item .word-pos { color:#666; font-style:italic; font-size:13px; }
+.word-item .word-deriv { color:#555; font-size:13px; }
+
+/* 전문해석 */
+.translation {
+  background:#fafbfc;
+  padding:30px 36px;
+  border-left:5px solid #c8a84b;
+  border-radius:4px;
+  font-size:15.5px;
+  line-height:2.0;
+  color:#1a2744;
+  text-align:justify;
+}
+
+/* 주제·요지 */
+.topic-card {
+  background:#fafbfc;
+  border-radius:8px;
+  padding:24px 28px;
+  margin-bottom:18px;
+  border-left:5px solid #2E75B6;
+}
+.topic-card h3 {
+  color:#1a2744;
+  font-size:15px;
+  margin-bottom:10px;
+  font-weight:700;
+}
+.topic-card h3::before { content:"▶ "; color:#c8a84b; }
+.topic-card p { color:#333; font-size:14.5px; line-height:1.8; }
+.struct-flow { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.struct-step {
+  background:#fff;
+  padding:12px 18px;
+  border-radius:4px;
+  border-left:3px solid #c8a84b;
+  font-size:14px;
+  color:#1a2744;
+}
+.struct-step .step-label { color:#c8a84b; font-weight:700; margin-right:8px; }
+
+/* 배경지식 */
+.bg-card {
+  background:#fff8e1;
+  border:1px solid #f0e2a8;
+  border-left:5px solid #c8a84b;
+  padding:22px 26px;
+  border-radius:6px;
+  margin-bottom:14px;
+}
+.bg-card h3 {
+  color:#1a2744;
+  font-size:15px;
+  margin-bottom:10px;
+  font-weight:700;
+}
+.bg-card h3::before { content:"📚 "; }
+.bg-card p { color:#555; font-size:14px; line-height:1.85; }
+
+/* 변형문제 (퀴즈) */
+.quiz-block {
+  background:#fafbfc;
+  padding:24px 28px;
+  border-radius:8px;
+  margin-bottom:18px;
+  border-left:5px solid #1a2744;
+}
+.quiz-q {
+  font-weight:700;
+  color:#1a2744;
+  margin-bottom:14px;
+  font-size:14.5px;
+  line-height:1.7;
+}
+.quiz-q .qnum { color:#c8a84b; margin-right:6px; }
+.quiz-passage {
+  background:#fff;
+  padding:14px 18px;
+  border-radius:4px;
+  border:1px solid #e0e3eb;
+  font-family:'EB Garamond', serif;
+  font-size:15px;
+  line-height:1.85;
+  margin-bottom:14px;
+  color:#222;
+}
+.quiz-options { display:flex; flex-direction:column; gap:8px; }
+.opt-btn {
+  background:#fff;
+  border:1.5px solid #d8dce5;
+  padding:12px 16px;
+  border-radius:6px;
+  text-align:left;
+  cursor:pointer;
+  font-size:14px;
+  font-family:inherit;
+  color:#333;
+  transition:all 0.2s;
+  line-height:1.6;
+}
+.opt-btn:hover { background:#f4f5f7; border-color:#1a2744; }
+.opt-btn.correct { background:#d4edda; border-color:#27ae60; color:#1e7e34; }
+.opt-btn.correct::after { content:" ✓"; color:#27ae60; font-weight:700; }
+.opt-btn.wrong { background:#f8d7da; border-color:#c0392b; color:#a02020; }
+.opt-btn.wrong::after { content:" ✗"; color:#c0392b; font-weight:700; }
+.opt-btn:disabled { cursor:default; }
+.feedback {
+  margin-top:12px;
+  padding:10px 14px;
+  background:#fff;
+  border-radius:4px;
+  font-size:13px;
+  color:#1a2744;
+  display:none;
+  border-left:3px solid #c8a84b;
+}
+.feedback.show { display:block; }
+.reset-btn {
+  margin-top:12px;
+  background:#1a2744;
+  color:#c8a84b;
+  border:none;
+  padding:7px 16px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:500;
+  font-family:inherit;
+}
+.reset-btn:hover { background:#0f1a30; }
+
+/* 서술형 */
+.essay-block {
+  background:#f0f4fa;
+  padding:24px 28px;
+  border-radius:8px;
+  margin-bottom:18px;
+  border-left:5px solid #2E75B6;
+}
+.essay-q {
+  font-weight:700;
+  color:#1a2744;
+  margin-bottom:10px;
+  font-size:14.5px;
+  line-height:1.7;
+}
+.essay-condition {
+  background:#fff;
+  padding:10px 14px;
+  border-radius:4px;
+  font-size:13px;
+  color:#555;
+  margin-bottom:12px;
+  border-left:3px solid #c8a84b;
+}
+.essay-input {
+  width:100%;
+  min-height:80px;
+  padding:12px 14px;
+  border:1.5px solid #d8dce5;
+  border-radius:6px;
+  font-family:inherit;
+  font-size:14px;
+  line-height:1.7;
+  color:#1a2744;
+  resize:vertical;
+}
+.essay-input:focus { outline:none; border-color:#2E75B6; }
+.essay-actions { margin-top:10px; display:flex; gap:8px; }
+.essay-btn {
+  background:#2E75B6;
+  color:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:500;
+  font-family:inherit;
+}
+.essay-btn:hover { background:#1F4E79; }
+.essay-btn.secondary { background:#fff; color:#1a2744; border:1px solid #d8dce5; }
+.essay-answer {
+  margin-top:12px;
+  background:#fff;
+  padding:14px 18px;
+  border-radius:4px;
+  border-left:4px solid #27ae60;
+  display:none;
+  font-size:14px;
+  line-height:1.8;
+  color:#1a2744;
+}
+.essay-answer.show { display:block; }
+.essay-answer .ans-label {
+  color:#27ae60;
+  font-weight:700;
+  margin-bottom:6px;
+  display:block;
+  font-size:13px;
+}
+
+/* Responsive */
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); transition:transform 0.3s; }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; padding:70px 20px 30px 20px; }
+  .menu-toggle { display:block; }
+  .cover h1 { font-size:40px; }
+  .word-item { grid-template-columns:1fr; gap:6px; padding:14px; }
+  .tab-btn { font-size:12px; padding:10px 12px; }
+  .tab-content { padding:24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<div class="container">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>Essential</h1>
+      <h2>67-68</h2>
+      <div class="academy">에듀케레 영수학원</div>
+    </div>
+    <ul class="passage-nav">
+      <li class="active" onclick="showPassage(0, this)"><span class="num">★</span>표지</li>
+      <li onclick="showPassage(1, this)"><span class="num">1</span>Math as Control</li>
+      <li onclick="showPassage(2, this)"><span class="num">2</span>Time and Suffering</li>
+    </ul>
+    <div class="sidebar-footer">
+      에듀케레 영수학원<br>
+      바른학습관 · 경남 양산 물금<br>
+      055-363-8010
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- COVER -->
+    <section class="panel active" id="panel-0">
+      <div class="cover">
+        <span class="label">ENGLISH READING ANALYSIS</span>
+        <h1>Essential 67-68</h1>
+        <h2>핵심 영어 독해 분석</h2>
+        <div class="divider"></div>
+        <div class="academy-name">에듀케레 영수학원</div>
+        <div class="academy-sub">바른학습관 · 경남 양산시 물금읍</div>
+        <p class="description">
+          본 분석지는 두 편의 핵심 지문을 통해<br>
+          수학의 제어 기능과 시간의 본질에 대한 통찰을 다룹니다.<br><br>
+          학생 스스로 분석하고 사고하는 힘을 기르기 위한 <br>
+          인터랙티브 학습 도구입니다.
+        </p>
+        <div class="divider"></div>
+        <p style="color:#999; font-size:13px;">© 에듀케레 영수학원 · Essential Series</p>
+      </div>
+    </section>
+
+    <!-- PASSAGE 1: Math as Control -->
+    <section class="panel" id="panel-1">
+      <div class="passage-header">
+        <span class="badge">PASSAGE 01</span>
+        <h2>Math as Control</h2>
+        <div class="ko-title">수학의 또 다른 기능 — 예측을 넘어선 제어</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('panel-1','p1-full', this)">① 전문</button>
+        <button class="tab-btn" onclick="showTab('panel-1','p1-sent', this)">② 문장분석</button>
+        <button class="tab-btn" onclick="showTab('panel-1','p1-word', this)">③ 핵심단어 및 표현</button>
+        <button class="tab-btn" onclick="showTab('panel-1','p1-trans', this)">④ 전문해석</button>
+        <button class="tab-btn" onclick="showTab('panel-1','p1-topic', this)">⑤ 주제와 요지</button>
+        <button class="tab-btn" onclick="showTab('panel-1','p1-bg', this)">⑥ 배경지식</button>
+        <button class="tab-btn" onclick="showTab('panel-1','p1-quiz', this)">⑦ 변형문제</button>
+      </div>
+
+      <div class="tab-content">
+
+        <!-- ① 전문 -->
+        <div class="pane active" id="p1-full">
+          <h3 class="section-title">① 전문 (Full Passage)</h3>
+          <div class="full-passage">
+            One function of mathematics is prediction. By understanding the motion of heavenly bodies, astronomers could predict lunar and solar eclipses, the return of comets, and the location of asteroids that had passed behind the Sun, out of observational contact. However, the role of mathematics goes beyond mere prediction. Once you understand how a system works, you don't have to remain a passive observer. You can attempt to control the system, to make it do what you want. Examples of control systems range from the thermostat on a boiler, which keeps it at a fixed temperature, to traffic light control systems. The use of electronic pacemakers to help people with heart disease is another example of control. Without a sophisticated mathematical control system, the space shuttle would fly like a brick, for no human pilot can respond quickly enough to correct its inherent instabilities. It's best not to be too ambitious, though: weather control, for example, is in its infancy — we can't make rain with any great success, even when there are rain clouds about.
+          </div>
+        </div>
+
+        <!-- ② 문장분석 -->
+        <div class="pane" id="p1-sent">
+          <h3 class="section-title">② 문장분석 (Sentence Analysis)</h3>
+
+          <div class="sent-block">
+            <div><span class="sent-num">①</span><strong style="color:#1a2744;">Sentence 1</strong></div>
+            <div class="sent-en">One function of mathematics is prediction.</div>
+            <div class="sent-slash">One function / of mathematics / is prediction.</div>
+            <div class="sent-ko">하나의 기능은 / 수학의 / 예측이다. → 수학의 한 가지 기능은 예측이다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">주어-동사 일치(단수)</span> / ▶ <span class="label-ex">One function ... is</span> / ★ <span class="label-pt">주어의 핵은 'One function'으로 단수이므로 단수동사 is를 씀</span></div>
+              <div class="gram-item">◆ <span class="label-name">of 전치사구의 수식</span> / ▶ <span class="label-ex">function of mathematics</span> / ★ <span class="label-pt">of+명사가 앞 명사를 한정 수식</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">②</span><strong style="color:#1a2744;">Sentence 2</strong></div>
+            <div class="sent-en">By understanding the motion of heavenly bodies, astronomers could predict lunar and solar eclipses, the return of comets, and the location of asteroids that had passed behind the Sun, out of observational contact.</div>
+            <div class="sent-slash">By understanding the motion / of heavenly bodies, / astronomers could predict / lunar and solar eclipses, / the return of comets, / and the location of asteroids / that had passed behind the Sun, / out of observational contact.</div>
+            <div class="sent-ko">이해함으로써 / 운동을 / 천체의 / 천문학자들은 예측할 수 있었다 / 월식과 일식을 / 혜성의 귀환을 / 그리고 소행성의 위치를 / 태양 뒤를 지나간 / 관측 접촉 밖으로(관측이 불가능한 상태로). → 천문학자들은 천체의 운동을 이해함으로써 월식과 일식, 혜성의 귀환, 그리고 관측 불가능 상태로 태양 뒤를 지나간 소행성의 위치까지 예측할 수 있었다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">By+동명사 (수단·방법)</span> / ▶ <span class="label-ex">By understanding the motion ...</span> / ★ <span class="label-pt">'~함으로써'의 의미. 전치사 by의 목적어로 동명사 사용</span></div>
+              <div class="gram-item">◆ <span class="label-name">관계대명사 that + 과거완료</span> / ▶ <span class="label-ex">asteroids that had passed behind the Sun</span> / ★ <span class="label-pt">예측 시점(could predict)보다 더 이전의 행위(passed)이므로 과거완료(had p.p.) 사용</span></div>
+              <div class="gram-item">◆ <span class="label-name">병렬구조 (A, B, and C)</span> / ▶ <span class="label-ex">lunar and solar eclipses, the return of comets, and the location of asteroids</span> / ★ <span class="label-pt">predict의 목적어 3개가 콤마와 and로 병렬연결</span></div>
+              <div class="gram-item">◆ <span class="label-name">분사구문 (out of ~)</span> / ▶ <span class="label-ex">out of observational contact</span> / ★ <span class="label-pt">앞 명사구를 부가 설명하는 부사구. 'being'이 생략된 형태로 이해 가능</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">③</span><strong style="color:#1a2744;">Sentence 3</strong></div>
+            <div class="sent-en">However, the role of mathematics goes beyond mere prediction.</div>
+            <div class="sent-slash">However, / the role of mathematics / goes beyond / mere prediction.</div>
+            <div class="sent-ko">그러나 / 수학의 역할은 / 넘어선다 / 단순한 예측을. → 그러나 수학의 역할은 단순한 예측을 넘어선다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">역접의 연결사 However</span> / ▶ <span class="label-ex">However, the role ...</span> / ★ <span class="label-pt">앞 내용(예측 기능)과 대조되는 새로운 논점(제어 기능) 도입</span></div>
+              <div class="gram-item">◆ <span class="label-name">go beyond (구동사)</span> / ▶ <span class="label-ex">goes beyond mere prediction</span> / ★ <span class="label-pt">'~을 넘어서다, ~ 이상이다'의 의미</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">④</span><strong style="color:#1a2744;">Sentence 4</strong></div>
+            <div class="sent-en">Once you understand how a system works, you don't have to remain a passive observer.</div>
+            <div class="sent-slash">Once you understand / how a system works, / you don't have to remain / a passive observer.</div>
+            <div class="sent-ko">일단 네가 이해하면 / 시스템이 어떻게 작동하는지 / 너는 머무를 필요가 없다 / 수동적 관찰자로. → 일단 시스템의 작동 방식을 이해하면, 수동적인 관찰자로 머무를 필요가 없다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">접속사 Once (일단 ~하면)</span> / ▶ <span class="label-ex">Once you understand ...</span> / ★ <span class="label-pt">시간·조건 접속사. as soon as와 유사</span></div>
+              <div class="gram-item">◆ <span class="label-name">간접의문문 (의문사+S+V)</span> / ▶ <span class="label-ex">how a system works</span> / ★ <span class="label-pt">understand의 목적어. 의문사 how 뒤에 어순은 평서문 어순</span></div>
+              <div class="gram-item">◆ <span class="label-name">don't have to (불필요)</span> / ▶ <span class="label-ex">don't have to remain</span> / ★ <span class="label-pt">'~할 필요가 없다'. must not(금지)과 의미 구분 주의</span></div>
+              <div class="gram-item">◆ <span class="label-name">2형식 동사 remain + 보어</span> / ▶ <span class="label-ex">remain a passive observer</span> / ★ <span class="label-pt">remain은 불완전자동사로 명사·형용사 보어를 취함</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑤</span><strong style="color:#1a2744;">Sentence 5</strong></div>
+            <div class="sent-en">You can attempt to control the system, to make it do what you want.</div>
+            <div class="sent-slash">You can attempt / to control the system, / to make it do / what you want.</div>
+            <div class="sent-ko">너는 시도할 수 있다 / 시스템을 제어하는 것을 / 그것이 하도록 만드는 것을 / 네가 원하는 것을. → 너는 시스템을 제어하여, 그것이 네가 원하는 일을 하도록 만들 수 있다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">attempt + to부정사</span> / ▶ <span class="label-ex">attempt to control</span> / ★ <span class="label-pt">attempt, try, want 등은 to부정사를 목적어로 취함</span></div>
+              <div class="gram-item">◆ <span class="label-name">사역동사 make + 목적어 + 동사원형</span> / ▶ <span class="label-ex">make it do what you want</span> / ★ <span class="label-pt">make는 목적격 보어로 동사원형(원형부정사)을 취함</span></div>
+              <div class="gram-item">◆ <span class="label-name">관계대명사 what</span> / ▶ <span class="label-ex">what you want</span> / ★ <span class="label-pt">'~하는 것'. 선행사를 포함한 관계대명사. = the thing(s) which</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑥</span><strong style="color:#1a2744;">Sentence 6</strong></div>
+            <div class="sent-en">Examples of control systems range from the thermostat on a boiler, which keeps it at a fixed temperature, to traffic light control systems.</div>
+            <div class="sent-slash">Examples of control systems / range from the thermostat / on a boiler, / which keeps it / at a fixed temperature, / to traffic light control systems.</div>
+            <div class="sent-ko">제어 시스템의 예들은 / 온도조절기로부터 (걸쳐있다) / 보일러에 (달린) / 그리고 그것은 그것(보일러)을 유지한다 / 고정된 온도로 / 신호등 제어 시스템까지. → 제어 시스템의 예는 보일러를 일정 온도로 유지시켜 주는 보일러 온도조절기에서부터 신호등 제어 시스템에 이르기까지 다양하다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">range from A to B</span> / ▶ <span class="label-ex">range from the thermostat ... to traffic light control systems</span> / ★ <span class="label-pt">'A에서 B에 이르기까지 (다양하게) 걸쳐 있다'</span></div>
+              <div class="gram-item">◆ <span class="label-name">계속적 용법 관계대명사 which</span> / ▶ <span class="label-ex">the thermostat on a boiler, which keeps ...</span> / ★ <span class="label-pt">콤마+which는 선행사에 대한 부가설명. that으로 대체 불가</span></div>
+              <div class="gram-item">◆ <span class="label-name">keep + 목적어 + 전치사구 (상태유지)</span> / ▶ <span class="label-ex">keeps it at a fixed temperature</span> / ★ <span class="label-pt">'~을 …한 상태로 유지하다'</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑦</span><strong style="color:#1a2744;">Sentence 7</strong></div>
+            <div class="sent-en">The use of electronic pacemakers to help people with heart disease is another example of control.</div>
+            <div class="sent-slash">The use of electronic pacemakers / to help people / with heart disease / is another example / of control.</div>
+            <div class="sent-ko">전자 심박조율기의 사용은 / 사람들을 돕기 위한 / 심장병이 있는 / 또 다른 예이다 / 제어의. → 심장병이 있는 사람들을 돕기 위한 전자 심박조율기의 사용 또한 제어의 또 다른 예이다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">to부정사의 형용사적 용법</span> / ▶ <span class="label-ex">electronic pacemakers to help people</span> / ★ <span class="label-pt">앞 명사 pacemakers를 수식 ('~을 돕기 위한')</span></div>
+              <div class="gram-item">◆ <span class="label-name">긴 주어 - 단수동사</span> / ▶ <span class="label-ex">The use ... is another example</span> / ★ <span class="label-pt">주어의 핵은 The use(단수). 수식어구가 길어도 단수동사 is 사용</span></div>
+              <div class="gram-item">◆ <span class="label-name">전치사 with (수반·소유)</span> / ▶ <span class="label-ex">people with heart disease</span> / ★ <span class="label-pt">'~을 가진'의 의미. 앞 명사 수식</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑧</span><strong style="color:#1a2744;">Sentence 8</strong></div>
+            <div class="sent-en">Without a sophisticated mathematical control system, the space shuttle would fly like a brick, for no human pilot can respond quickly enough to correct its inherent instabilities.</div>
+            <div class="sent-slash">Without a sophisticated mathematical control system, / the space shuttle would fly / like a brick, / for no human pilot can respond / quickly enough / to correct its inherent instabilities.</div>
+            <div class="sent-ko">정교한 수학적 제어 시스템이 없다면 / 우주왕복선은 비행할 것이다 / 벽돌처럼 / 왜냐하면 어떤 인간 조종사도 반응할 수 없기 때문이다 / 충분히 빠르게 / 그것의 내재된 불안정성을 교정할 만큼. → 정교한 수학적 제어 시스템이 없다면 우주왕복선은 벽돌처럼 (날지 못하고) 떨어질 것이다. 왜냐하면 어떤 인간 조종사도 우주왕복선의 본질적 불안정성을 교정할 만큼 빠르게 반응할 수 없기 때문이다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">Without 가정법 (= If it were not for ~)</span> / ▶ <span class="label-ex">Without ... , the space shuttle would fly</span> / ★ <span class="label-pt">현재 사실 반대 가정. 주절에 would+동사원형</span></div>
+              <div class="gram-item">◆ <span class="label-name">등위접속사 for (이유)</span> / ▶ <span class="label-ex">..., for no human pilot can respond ...</span> / ★ <span class="label-pt">'왜냐하면'의 의미. because와 달리 보충적 이유 설명, 문두 사용 불가</span></div>
+              <div class="gram-item">◆ <span class="label-name">enough to부정사 (정도·결과)</span> / ▶ <span class="label-ex">quickly enough to correct ...</span> / ★ <span class="label-pt">'~할 만큼 충분히 …하게'. enough는 부사·형용사 뒤에 위치</span></div>
+              <div class="gram-item">◆ <span class="label-name">전체부정 no + 명사</span> / ▶ <span class="label-ex">no human pilot can respond</span> / ★ <span class="label-pt">'어떤 ~도 …할 수 없다'의 강한 부정 표현</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑨</span><strong style="color:#1a2744;">Sentence 9</strong></div>
+            <div class="sent-en">It's best not to be too ambitious, though: weather control, for example, is in its infancy — we can't make rain with any great success, even when there are rain clouds about.</div>
+            <div class="sent-slash">It's best / not to be too ambitious, / though: / weather control, for example, / is in its infancy / — we can't make rain / with any great success, / even when there are rain clouds / about.</div>
+            <div class="sent-ko">최선이다 / 너무 야심차지 않은 것이 / 그렇지만 / 날씨 제어는 / 예를 들어 / 초기 단계에 있다 / 우리는 비를 만들 수 없다 / 큰 성공으로 / 비구름이 있을 때조차 / 주변에. → 다만, 너무 야심차게 굴지 않는 것이 좋다. 예를 들어 날씨 제어는 아직 초기 단계라서, 주변에 비구름이 있을 때조차도 우리는 비를 그리 성공적으로 만들지 못한다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">가주어 It - 진주어 to부정사</span> / ▶ <span class="label-ex">It's best not to be ...</span> / ★ <span class="label-pt">It is + 형용사 + to V 구문. 진주어는 to부정사구</span></div>
+              <div class="gram-item">◆ <span class="label-name">to부정사 부정 (not to V)</span> / ▶ <span class="label-ex">not to be too ambitious</span> / ★ <span class="label-pt">to부정사의 부정은 not을 to 앞에 위치시킴</span></div>
+              <div class="gram-item">◆ <span class="label-name">in one's infancy (초기 단계에)</span> / ▶ <span class="label-ex">is in its infancy</span> / ★ <span class="label-pt">관용표현. '아직 초기 단계의/걸음마 단계의'</span></div>
+              <div class="gram-item">◆ <span class="label-name">양보 부사절 even when</span> / ▶ <span class="label-ex">even when there are rain clouds about</span> / ★ <span class="label-pt">'~할 때조차도'. 강한 양보 표현</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ③ 핵심단어 및 표현 -->
+        <div class="pane" id="p1-word">
+          <h3 class="section-title">③ 핵심단어 및 표현 (Key Vocabulary)</h3>
+          <div class="word-list">
+            <div class="word-item"><span class="word-en">prediction</span><span class="word-ko">예측</span><span class="word-pos">n.</span><span class="word-deriv">predict (v.), predictable (adj.)</span></div>
+            <div class="word-item"><span class="word-en">heavenly bodies</span><span class="word-ko">천체</span><span class="word-pos">n.phr.</span><span class="word-deriv">heaven (n.), heavenly (adj.)</span></div>
+            <div class="word-item"><span class="word-en">eclipse</span><span class="word-ko">(일·월)식</span><span class="word-pos">n.</span><span class="word-deriv">lunar eclipse 월식 / solar eclipse 일식</span></div>
+            <div class="word-item"><span class="word-en">comet</span><span class="word-ko">혜성</span><span class="word-pos">n.</span><span class="word-deriv">—</span></div>
+            <div class="word-item"><span class="word-en">asteroid</span><span class="word-ko">소행성</span><span class="word-pos">n.</span><span class="word-deriv">—</span></div>
+            <div class="word-item"><span class="word-en">observational</span><span class="word-ko">관측의, 관찰의</span><span class="word-pos">adj.</span><span class="word-deriv">observe (v.), observation (n.), observer (n.)</span></div>
+            <div class="word-item"><span class="word-en">passive observer</span><span class="word-ko">수동적 관찰자</span><span class="word-pos">n.phr.</span><span class="word-deriv">passive (adj.) ↔ active</span></div>
+            <div class="word-item"><span class="word-en">attempt to</span><span class="word-ko">~을 시도하다</span><span class="word-pos">v.phr.</span><span class="word-deriv">attempt (n./v.), try to</span></div>
+            <div class="word-item"><span class="word-en">range from A to B</span><span class="word-ko">A에서 B에 이르다</span><span class="word-pos">v.phr.</span><span class="word-deriv">range (n./v.)</span></div>
+            <div class="word-item"><span class="word-en">thermostat</span><span class="word-ko">온도조절기</span><span class="word-pos">n.</span><span class="word-deriv">thermal (adj.)</span></div>
+            <div class="word-item"><span class="word-en">pacemaker</span><span class="word-ko">심박조율기</span><span class="word-pos">n.</span><span class="word-deriv">pace (n./v.)</span></div>
+            <div class="word-item"><span class="word-en">sophisticated</span><span class="word-ko">정교한, 복잡한</span><span class="word-pos">adj.</span><span class="word-deriv">sophistication (n.)</span></div>
+            <div class="word-item"><span class="word-en">inherent</span><span class="word-ko">내재된, 본질적인</span><span class="word-pos">adj.</span><span class="word-deriv">inherently (adv.), inherit (v.)</span></div>
+            <div class="word-item"><span class="word-en">instability</span><span class="word-ko">불안정성</span><span class="word-pos">n.</span><span class="word-deriv">stable (adj.) ↔ unstable</span></div>
+            <div class="word-item"><span class="word-en">ambitious</span><span class="word-ko">야심찬, 야망 있는</span><span class="word-pos">adj.</span><span class="word-deriv">ambition (n.), ambitiously (adv.)</span></div>
+            <div class="word-item"><span class="word-en">in one's infancy</span><span class="word-ko">초기 단계에 있는</span><span class="word-pos">idiom</span><span class="word-deriv">infant (n.), infancy (n.)</span></div>
+          </div>
+        </div>
+
+        <!-- ④ 전문해석 -->
+        <div class="pane" id="p1-trans">
+          <h3 class="section-title">④ 전문해석 (Translation)</h3>
+          <div class="translation">
+            수학의 한 가지 기능은 예측이다. 천체의 운동을 이해함으로써 천문학자들은 월식과 일식, 혜성의 귀환, 그리고 태양 뒤를 지나가 관측이 닿지 않게 된 소행성의 위치까지도 예측할 수 있었다. 그러나 수학의 역할은 단순한 예측을 넘어선다. 어떤 시스템이 어떻게 작동하는지를 일단 이해하고 나면, 우리는 더 이상 수동적인 관찰자로 머무를 필요가 없다. 그 시스템을 제어하여 우리가 원하는 대로 작동하게 만들 수 있다. 제어 시스템의 예는 보일러를 일정한 온도로 유지시켜 주는 보일러 온도조절기에서부터 신호등 제어 시스템에 이르기까지 다양하다. 심장병 환자를 돕는 전자 심박조율기 또한 제어의 한 사례이다. 정교한 수학적 제어 시스템이 없다면 우주왕복선은 벽돌처럼 (날지 못하고) 떨어질 것이다. 왜냐하면 그 어떤 인간 조종사도 우주왕복선이 본질적으로 가진 불안정성을 보정할 만큼 빠르게 반응할 수는 없기 때문이다. 다만 너무 야심차게 굴어서는 안 된다. 예를 들어 날씨 제어는 아직 걸음마 단계에 있어서, 주변에 비구름이 있을 때조차도 우리는 비를 그리 성공적으로 만들어내지 못한다.
+          </div>
+        </div>
+
+        <!-- ⑤ 주제와 요지 -->
+        <div class="pane" id="p1-topic">
+          <h3 class="section-title">⑤ 주제와 요지 (Topic & Main Idea)</h3>
+
+          <div class="topic-card">
+            <h3>주제 (Topic)</h3>
+            <p>수학의 또 다른 핵심 기능 — 예측을 넘어선 시스템 <strong>제어(control)</strong></p>
+          </div>
+
+          <div class="topic-card">
+            <h3>요지 (Main Idea)</h3>
+            <p>수학은 단순히 자연 현상을 예측하는 데 그치지 않고, 시스템의 작동 원리를 이해함으로써 그것을 제어하는 도구가 된다. 다만 날씨처럼 아직 인간이 제어하지 못하는 영역도 있으므로 그 한계를 인식해야 한다.</p>
+          </div>
+
+          <div class="topic-card">
+            <h3>구조 흐름 (Structure)</h3>
+            <div class="struct-flow">
+              <div class="struct-step"><span class="step-label">[도입]</span>수학의 기능 ① 예측 — 천체의 운동, 일·월식, 혜성·소행성 위치 예측</div>
+              <div class="struct-step"><span class="step-label">[전환]</span>However — 수학의 역할은 예측을 넘어선다</div>
+              <div class="struct-step"><span class="step-label">[전개]</span>수학의 기능 ② 제어 — 보일러 온도조절기, 신호등, 심박조율기, 우주왕복선의 예</div>
+              <div class="struct-step"><span class="step-label">[결론]</span>한계 인식 — 날씨 제어처럼 아직 미숙한 영역이 존재함</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ⑥ 배경지식 -->
+        <div class="pane" id="p1-bg">
+          <h3 class="section-title">⑥ 배경지식 (Background Knowledge)</h3>
+
+          <div class="bg-card">
+            <h3>제어 시스템(Control System)이란?</h3>
+            <p>입력(input) 값을 측정하고, 원하는 목표 값과 비교한 뒤, 그 차이를 줄이도록 출력(output)을 자동 조정하는 시스템. 보일러 온도조절기처럼 결과를 다시 입력으로 되돌려 보내 조정하는 방식을 <strong>피드백(feedback) 제어</strong>라고 하며, 현대 공학·의료·항공 기술의 근간을 이룬다.</p>
+          </div>
+
+          <div class="bg-card">
+            <h3>우주왕복선과 본질적 불안정성</h3>
+            <p>실제로 우주왕복선(Space Shuttle)이나 최신 전투기(F-16, F-35 등)는 의도적으로 <strong>공기역학적으로 불안정하게</strong> 설계된다. 이는 기동성을 극대화하기 위한 것인데, 그 대가로 인간 조종사의 반응 속도(약 0.2초)로는 자세를 유지할 수 없게 된다. 이 때문에 컴퓨터가 초당 수십~수백 번 자동으로 제어 표면을 조정하는 <strong>fly-by-wire</strong> 시스템이 필수적이다. 수학(미분방정식·제어이론)이 곧 비행 그 자체인 셈이다.</p>
+          </div>
+
+          <div class="bg-card">
+            <h3>심박조율기(Pacemaker)의 원리</h3>
+            <p>심장의 전기 신호를 감지하여 박동이 너무 느리거나 불규칙할 때 전기 자극을 가해 심장 박동을 정상화하는 의료 기기. 환자의 심전도를 실시간으로 측정·계산하여 자극의 강도와 시점을 결정하는 정교한 수학적 알고리즘이 내장되어 있다.</p>
+          </div>
+
+          <div class="bg-card">
+            <h3>왜 날씨는 제어하지 못할까?</h3>
+            <p>대기는 수많은 변수가 비선형적으로 상호작용하는 <strong>카오스 시스템(chaotic system)</strong>이다. 1963년 기상학자 에드워드 로렌츠가 발견한 '<strong>나비효과</strong>'는 초기 조건의 미세한 차이가 시간이 지나면 예측 불가능한 결과를 만들어낸다는 것을 보여준다. 인공강우 기술이 있지만 성공률은 제한적이며, 본문 표현대로 '아직 초기 단계(in its infancy)'에 머물러 있다.</p>
+          </div>
+        </div>
+
+        <!-- ⑦ 변형문제 -->
+        <div class="pane" id="p1-quiz">
+          <h3 class="section-title">⑦ 변형문제 (Practice Questions)</h3>
+
+          <!-- Q1 주제추론 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[1번]</span>다음 글의 주제로 가장 적절한 것은?</div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q1-1', this, false)">① 천체 관측의 역사적 발전과 그 의의</button>
+              <button class="opt-btn" onclick="check('q1-1', this, true)">② 예측을 넘어 시스템을 제어하는 수학의 역할</button>
+              <button class="opt-btn" onclick="check('q1-1', this, false)">③ 인간 조종사보다 우수한 컴퓨터 제어 기술</button>
+              <button class="opt-btn" onclick="check('q1-1', this, false)">④ 의료 기술 발전에 따른 수학의 응용 분야 확대</button>
+              <button class="opt-btn" onclick="check('q1-1', this, false)">⑤ 날씨 제어 기술의 발전 가능성과 미래 전망</button>
+            </div>
+            <div class="feedback" id="fb-q1-1">정답: ② / 글 전체는 수학의 '예측' 기능에서 '제어' 기능으로 논의가 확장되는 구조이다.</div>
+            <button class="reset-btn" onclick="resetQuiz('q1-1')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q2 빈칸추론 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[2번]</span>다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+            <div class="quiz-passage">
+              However, the role of mathematics goes beyond mere prediction. Once you understand how a system works, you don't have to remain a passive observer. You can attempt to ____________, to make it do what you want.
+            </div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q1-2', this, false)">① observe the system</button>
+              <button class="opt-btn" onclick="check('q1-2', this, true)">② control the system</button>
+              <button class="opt-btn" onclick="check('q1-2', this, false)">③ describe the system</button>
+              <button class="opt-btn" onclick="check('q1-2', this, false)">④ ignore the system</button>
+              <button class="opt-btn" onclick="check('q1-2', this, false)">⑤ predict the system</button>
+            </div>
+            <div class="feedback" id="fb-q1-2">정답: ② / 바로 뒤 'make it do what you want'(원하는 대로 작동시키다)와 직접 연결되는 것은 control이다.</div>
+            <button class="reset-btn" onclick="resetQuiz('q1-2')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q3 어법 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[3번]</span>다음 밑줄 친 부분 중 어법상 <strong>틀린</strong> 것은?</div>
+            <div class="quiz-passage">
+              By understanding the motion of heavenly bodies, astronomers could predict lunar and solar eclipses, the return of comets, and the location of asteroids ① <u>that</u> ② <u>had passed</u> behind the Sun. Once you understand ③ <u>how a system works</u>, you can attempt to control the system, to make it ④ <u>to do</u> ⑤ <u>what</u> you want.
+            </div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q1-3', this, false)">①</button>
+              <button class="opt-btn" onclick="check('q1-3', this, false)">②</button>
+              <button class="opt-btn" onclick="check('q1-3', this, false)">③</button>
+              <button class="opt-btn" onclick="check('q1-3', this, true)">④</button>
+              <button class="opt-btn" onclick="check('q1-3', this, false)">⑤</button>
+            </div>
+            <div class="feedback" id="fb-q1-3">정답: ④ / 사역동사 make의 목적격 보어는 동사원형이어야 하므로 to do → do가 맞다.</div>
+            <button class="reset-btn" onclick="resetQuiz('q1-3')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q4 내용일치 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[4번]</span>다음 글의 내용과 일치하지 <strong>않는</strong> 것은?</div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q1-4', this, false)">① 천문학자들은 수학으로 일·월식과 혜성의 귀환을 예측해 왔다.</button>
+              <button class="opt-btn" onclick="check('q1-4', this, false)">② 시스템의 작동 원리를 이해하면 그것을 제어할 수 있다.</button>
+              <button class="opt-btn" onclick="check('q1-4', this, false)">③ 보일러 온도조절기와 신호등은 제어 시스템의 사례이다.</button>
+              <button class="opt-btn" onclick="check('q1-4', this, true)">④ 우주왕복선은 인간 조종사의 빠른 반응만으로도 충분히 비행할 수 있다.</button>
+              <button class="opt-btn" onclick="check('q1-4', this, false)">⑤ 날씨 제어 기술은 아직 초기 단계에 머물러 있다.</button>
+            </div>
+            <div class="feedback" id="fb-q1-4">정답: ④ / 본문은 정교한 수학적 제어 시스템이 없다면 인간 조종사의 반응 속도로는 우주왕복선의 비행이 불가능하다고 했다.</div>
+            <button class="reset-btn" onclick="resetQuiz('q1-4')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q5 순서배열 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[5번]</span>주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+            <div class="quiz-passage">
+              <strong>[주어진 글]</strong> One function of mathematics is prediction. By understanding the motion of heavenly bodies, astronomers could predict lunar and solar eclipses, the return of comets, and the location of asteroids.<br><br>
+              <strong>(A)</strong> Examples of control systems range from the thermostat on a boiler to traffic light control systems. The use of electronic pacemakers to help people with heart disease is another example of control.<br><br>
+              <strong>(B)</strong> However, the role of mathematics goes beyond mere prediction. Once you understand how a system works, you don't have to remain a passive observer. You can attempt to control the system.<br><br>
+              <strong>(C)</strong> It's best not to be too ambitious, though: weather control, for example, is in its infancy — we can't make rain with any great success.
+            </div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q1-5', this, false)">① (A) - (B) - (C)</button>
+              <button class="opt-btn" onclick="check('q1-5', this, false)">② (A) - (C) - (B)</button>
+              <button class="opt-btn" onclick="check('q1-5', this, true)">③ (B) - (A) - (C)</button>
+              <button class="opt-btn" onclick="check('q1-5', this, false)">④ (C) - (A) - (B)</button>
+              <button class="opt-btn" onclick="check('q1-5', this, false)">⑤ (C) - (B) - (A)</button>
+            </div>
+            <div class="feedback" id="fb-q1-5">정답: ③ / 예측(주어진 글) → However로 전환·제어 개념 제시(B) → 제어의 예시 열거(A) → 한계 인식(C) 순서.</div>
+            <button class="reset-btn" onclick="resetQuiz('q1-5')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- 서술형 1 -->
+          <div class="essay-block">
+            <div class="essay-q"><span class="qnum">[서술형 1]</span>다음 빈칸에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+            <div class="essay-condition">조건: 본문의 두 단어(영어)를 활용하되 어형을 변형하지 말 것.</div>
+            <div class="quiz-passage">
+              The role of mathematics is not limited to prediction; it also enables us to ___(1)___ a system once we understand how it works. However, in some areas such as weather, this technology is still in its ___(2)___.
+            </div>
+            <textarea class="essay-input" id="ans1-1" placeholder="(1) ___________  (2) ___________"></textarea>
+            <div class="essay-actions">
+              <button class="essay-btn" onclick="toggleAns('ans1-1')">모범답안 보기</button>
+              <button class="essay-btn secondary" onclick="clearAns('ans1-1')">입력 지우기</button>
+            </div>
+            <div class="essay-answer" id="show-ans1-1">
+              <span class="ans-label">▼ 모범답안</span>
+              (1) <strong>control</strong> &nbsp;&nbsp; (2) <strong>infancy</strong><br>
+              <span style="font-size:13px; color:#666;">해설: 본문 'You can attempt to control the system'과 'weather control ... is in its infancy'에서 직접 도출된다.</span>
+            </div>
+          </div>
+
+          <!-- 서술형 2 -->
+          <div class="essay-block">
+            <div class="essay-q"><span class="qnum">[서술형 2]</span>본문에 따르면 정교한 수학적 제어 시스템이 없다면 우주왕복선이 비행할 수 없는 이유는 무엇인지, 우리말로 서술하시오.</div>
+            <div class="essay-condition">조건: 한 문장의 완전한 우리말로, '본질적 불안정성', '반응 속도' 두 표현을 반드시 포함할 것.</div>
+            <textarea class="essay-input" id="ans1-2" placeholder="여기에 답안을 작성하세요..."></textarea>
+            <div class="essay-actions">
+              <button class="essay-btn" onclick="toggleAns('ans1-2')">모범답안 보기</button>
+              <button class="essay-btn secondary" onclick="clearAns('ans1-2')">입력 지우기</button>
+            </div>
+            <div class="essay-answer" id="show-ans1-2">
+              <span class="ans-label">▼ 모범답안</span>
+              어떤 인간 조종사도 우주왕복선이 가진 <strong>본질적 불안정성</strong>을 교정할 만큼 충분히 빠른 <strong>반응 속도</strong>를 가질 수 없기 때문이다.
+            </div>
+          </div>
+
+          <!-- 서술형 3 -->
+          <div class="essay-block">
+            <div class="essay-q"><span class="qnum">[서술형 3]</span>본문에 제시된 '제어 시스템(control system)'의 구체적 예시 <strong>네 가지</strong>를 본문에서 찾아 우리말로 모두 쓰시오.</div>
+            <div class="essay-condition">조건: 네 가지를 모두 빠짐없이 쓸 것.</div>
+            <textarea class="essay-input" id="ans1-3" placeholder="① _______  ② _______  ③ _______  ④ _______"></textarea>
+            <div class="essay-actions">
+              <button class="essay-btn" onclick="toggleAns('ans1-3')">모범답안 보기</button>
+              <button class="essay-btn secondary" onclick="clearAns('ans1-3')">입력 지우기</button>
+            </div>
+            <div class="essay-answer" id="show-ans1-3">
+              <span class="ans-label">▼ 모범답안</span>
+              ① 보일러 온도조절기(thermostat on a boiler) &nbsp; ② 신호등 제어 시스템(traffic light control systems) &nbsp; ③ 전자 심박조율기(electronic pacemakers) &nbsp; ④ (수학적) 우주왕복선 제어 시스템(space shuttle control system)
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PASSAGE 2: Time and Suffering -->
+    <section class="panel" id="panel-2">
+      <div class="passage-header">
+        <span class="badge">PASSAGE 02</span>
+        <h2>Time and Suffering</h2>
+        <div class="ko-title">고통의 진짜 원인 — 시간에 묶인 마음과 '현재'의 부재</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('panel-2','p2-full', this)">① 전문</button>
+        <button class="tab-btn" onclick="showTab('panel-2','p2-sent', this)">② 문장분석</button>
+        <button class="tab-btn" onclick="showTab('panel-2','p2-word', this)">③ 핵심단어 및 표현</button>
+        <button class="tab-btn" onclick="showTab('panel-2','p2-trans', this)">④ 전문해석</button>
+        <button class="tab-btn" onclick="showTab('panel-2','p2-topic', this)">⑤ 주제와 요지</button>
+        <button class="tab-btn" onclick="showTab('panel-2','p2-bg', this)">⑥ 배경지식</button>
+        <button class="tab-btn" onclick="showTab('panel-2','p2-quiz', this)">⑦ 변형문제</button>
+      </div>
+
+      <div class="tab-content">
+
+        <!-- ① 전문 -->
+        <div class="pane active" id="p2-full">
+          <h3 class="section-title">① 전문 (Full Passage)</h3>
+          <div class="full-passage">
+            You may find it hard to accept that time is the cause of your suffering or adversity. You believe they are caused by specific situations in your life, and seen from a conventional viewpoint, this is true. But until you have confronted the basic problem-making malfunction of the mind — its attachment to past and future and denial of the Now — adversities are actually interchangeable. Even if all your problems or perceived causes of suffering or unhappiness were miraculously removed for you today, if you had not become more present or more conscious, you would soon discover yourself with a similar set of problems or causes of suffering, like a dark cloud that follows you wherever you go. Ultimately, there is only one problem, and it lies at the core of our mental processes: the time-bound mind itself. There is no answer in time. You cannot be free in the future. Presence is the key to freedom, so you can only be free now. It is natural to believe that suffering is caused by helplessness in certain circumstances, but in reality, the fundamental source of unhappiness is a failure to live in the present.
+          </div>
+        </div>
+
+        <!-- ② 문장분석 -->
+        <div class="pane" id="p2-sent">
+          <h3 class="section-title">② 문장분석 (Sentence Analysis)</h3>
+
+          <div class="sent-block">
+            <div><span class="sent-num">①</span><strong style="color:#1a2744;">Sentence 1</strong></div>
+            <div class="sent-en">You may find it hard to accept that time is the cause of your suffering or adversity.</div>
+            <div class="sent-slash">You may find / it hard / to accept / that time is the cause / of your suffering or adversity.</div>
+            <div class="sent-ko">너는 알게 될지도 모른다 / 그것이 어렵다는 것을 / 받아들이기 / 시간이 원인이라는 것을 / 너의 고통이나 역경의. → 시간이 너의 고통이나 역경의 원인이라는 사실을 받아들이기가 어렵다고 느낄지도 모른다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">가목적어 it - 진목적어 to부정사</span> / ▶ <span class="label-ex">find it hard to accept ...</span> / ★ <span class="label-pt">find/think/make + it + 보어 + to V 구조. it은 to부정사구를 받음</span></div>
+              <div class="gram-item">◆ <span class="label-name">that절 (accept의 목적어)</span> / ▶ <span class="label-ex">accept that time is the cause</span> / ★ <span class="label-pt">to accept의 목적어로 that절(명사절). that 생략 가능</span></div>
+              <div class="gram-item">◆ <span class="label-name">조동사 may (추측)</span> / ▶ <span class="label-ex">You may find</span> / ★ <span class="label-pt">'~할지도 모른다'의 약한 추측</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">②</span><strong style="color:#1a2744;">Sentence 2</strong></div>
+            <div class="sent-en">You believe they are caused by specific situations in your life, and seen from a conventional viewpoint, this is true.</div>
+            <div class="sent-slash">You believe / they are caused / by specific situations / in your life, / and seen from a conventional viewpoint, / this is true.</div>
+            <div class="sent-ko">너는 믿는다 / 그것들이 야기된다고 / 구체적인 상황에 의해 / 너의 삶에서 / 그리고 통상적 관점에서 보면 / 이것은 사실이다. → 너는 그것(고통·역경)이 삶의 특정 상황 때문에 생긴다고 믿는데, 통상적 관점에서 보면 그 말은 사실이다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">수동태 (be p.p. + by)</span> / ▶ <span class="label-ex">they are caused by specific situations</span> / ★ <span class="label-pt">행위의 주체보다 대상에 초점. by 행위자</span></div>
+              <div class="gram-item">◆ <span class="label-name">분사구문 (Being seen → seen)</span> / ▶ <span class="label-ex">seen from a conventional viewpoint</span> / ★ <span class="label-pt">'~한 관점에서 보면'. Being이 생략된 수동 분사구문</span></div>
+              <div class="gram-item">◆ <span class="label-name">대명사 they의 지시 대상</span> / ▶ <span class="label-ex">they = your suffering or adversity</span> / ★ <span class="label-pt">앞 문장의 명사구를 지시. 지시 대상 추적 능력이 평가됨</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">③</span><strong style="color:#1a2744;">Sentence 3</strong></div>
+            <div class="sent-en">But until you have confronted the basic problem-making malfunction of the mind — its attachment to past and future and denial of the Now — adversities are actually interchangeable.</div>
+            <div class="sent-slash">But until you have confronted / the basic problem-making malfunction / of the mind / — its attachment to past and future / and denial of the Now — / adversities are actually interchangeable.</div>
+            <div class="sent-ko">그러나 네가 직면하기 전까지는 / 근본적인 문제-만드는 오작동에 / 마음의 / 즉 과거와 미래에 대한 마음의 집착과 / 현재의 부정 / 역경들은 사실 상호 교환 가능하다. → 그러나 마음의 근본적인 '문제 생성 오작동' — 즉 과거·미래에 대한 집착과 '지금'의 부정 — 에 직면하기 전까지는, 어떤 역경이든 사실상 서로 바꿔치기 가능한 것에 불과하다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">접속사 until + 현재완료</span> / ▶ <span class="label-ex">until you have confronted ...</span> / ★ <span class="label-pt">'~할 때까지'. 현재완료는 완료 시점을 강조</span></div>
+              <div class="gram-item">◆ <span class="label-name">대시(—)를 이용한 동격·삽입</span> / ▶ <span class="label-ex">malfunction of the mind — its attachment ... — adversities are ...</span> / ★ <span class="label-pt">두 개의 대시 사이는 앞 명사구를 부연 설명하는 동격구</span></div>
+              <div class="gram-item">◆ <span class="label-name">복합형용사 (problem-making)</span> / ▶ <span class="label-ex">problem-making malfunction</span> / ★ <span class="label-pt">'문제를 만들어내는'. 명사+현재분사 결합으로 형용사 역할</span></div>
+              <div class="gram-item">◆ <span class="label-name">병렬구조</span> / ▶ <span class="label-ex">attachment to past and future and denial of the Now</span> / ★ <span class="label-pt">its의 두 명사 보어가 and로 병렬: attachment ... and denial ...</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">④</span><strong style="color:#1a2744;">Sentence 4</strong></div>
+            <div class="sent-en">Even if all your problems or perceived causes of suffering or unhappiness were miraculously removed for you today, if you had not become more present or more conscious, you would soon discover yourself with a similar set of problems or causes of suffering, like a dark cloud that follows you wherever you go.</div>
+            <div class="sent-slash">Even if all your problems / or perceived causes of suffering or unhappiness / were miraculously removed / for you today, / if you had not become more present / or more conscious, / you would soon discover yourself / with a similar set of problems / or causes of suffering, / like a dark cloud / that follows you / wherever you go.</div>
+            <div class="sent-ko">설령 너의 모든 문제 / 또는 인지된 고통·불행의 원인이 / 기적적으로 제거된다 해도 / 오늘 너에게서 / 만약 네가 더 현재에 있지 못하거나 / 더 의식적이 되지 못했다면 / 너는 곧 너 자신을 발견할 것이다 / 비슷한 문제들과 함께 / 또는 고통의 원인들과 (함께) / 어두운 구름처럼 / 너를 따라다니는 / 네가 어디로 가든. → 설령 오늘 너의 모든 문제, 즉 고통이나 불행의 인지된 원인이 기적적으로 사라진다 해도, 네가 더 '현재'에 머물거나 더 의식적이 되어 있지 않다면, 너는 곧 비슷한 종류의 문제와 고통의 원인을 다시 떠안은 자신을 발견하게 될 것이다 — 마치 네가 어디를 가든 따라다니는 먹구름처럼.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">혼합 가정법 (현재+과거)</span> / ▶ <span class="label-ex">Even if ... were removed today, if you had not become ..., you would discover</span> / ★ <span class="label-pt">현재 사실 반대 if절(were) + 과거 사실 반대 if절(had p.p.) + 결과(would V)의 복합 가정</span></div>
+              <div class="gram-item">◆ <span class="label-name">과거분사 perceived (수식)</span> / ▶ <span class="label-ex">perceived causes of suffering</span> / ★ <span class="label-pt">'인식된, 그렇게 여겨지는'. 명사 앞 과거분사가 형용사 역할</span></div>
+              <div class="gram-item">◆ <span class="label-name">관계대명사 that (주격)</span> / ▶ <span class="label-ex">a dark cloud that follows you</span> / ★ <span class="label-pt">선행사 a dark cloud를 수식. that 뒤에 동사 follows</span></div>
+              <div class="gram-item">◆ <span class="label-name">복합관계부사 wherever</span> / ▶ <span class="label-ex">wherever you go</span> / ★ <span class="label-pt">'네가 어디로 가든'. = no matter where you go</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑤</span><strong style="color:#1a2744;">Sentence 5</strong></div>
+            <div class="sent-en">Ultimately, there is only one problem, and it lies at the core of our mental processes: the time-bound mind itself.</div>
+            <div class="sent-slash">Ultimately, / there is only one problem, / and it lies / at the core / of our mental processes: / the time-bound mind itself.</div>
+            <div class="sent-ko">궁극적으로 / 단 하나의 문제가 있다 / 그리고 그것은 놓여 있다 / 핵심에 / 우리의 정신 과정의 / 즉 시간에 묶인 마음 그 자체. → 궁극적으로 단 하나의 문제가 존재하는데, 그것은 우리 정신 작용의 핵심에 자리잡고 있다 — 바로 시간에 매여 있는 마음 그 자체이다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">there is + 단수 주어</span> / ▶ <span class="label-ex">there is only one problem</span> / ★ <span class="label-pt">유도부사 there 뒤 진주어가 단수면 is, 복수면 are</span></div>
+              <div class="gram-item">◆ <span class="label-name">콜론(:)을 이용한 동격</span> / ▶ <span class="label-ex">one problem ... : the time-bound mind itself</span> / ★ <span class="label-pt">콜론 뒤가 앞 명사구의 구체적 정체를 밝힘</span></div>
+              <div class="gram-item">◆ <span class="label-name">재귀대명사 강조용법</span> / ▶ <span class="label-ex">the time-bound mind itself</span> / ★ <span class="label-pt">'그 자체'. 앞 명사를 강조. 생략해도 문장 성립</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑥</span><strong style="color:#1a2744;">Sentence 6</strong></div>
+            <div class="sent-en">There is no answer in time.</div>
+            <div class="sent-slash">There is no answer / in time.</div>
+            <div class="sent-ko">답은 없다 / 시간 속에. → 시간 속에는 답이 없다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">전체부정 no + 명사</span> / ▶ <span class="label-ex">There is no answer</span> / ★ <span class="label-pt">'어떤 ~도 없다'. not any보다 강한 부정</span></div>
+              <div class="gram-item">◆ <span class="label-name">전치사 in (영역·범위)</span> / ▶ <span class="label-ex">in time</span> / ★ <span class="label-pt">여기서는 '시간이라는 영역 안에서'의 추상적 의미. in time(시간 안에) ≠ on time(정시에)</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑦</span><strong style="color:#1a2744;">Sentence 7</strong></div>
+            <div class="sent-en">You cannot be free in the future.</div>
+            <div class="sent-slash">You cannot be free / in the future.</div>
+            <div class="sent-ko">너는 자유로울 수 없다 / 미래에. → 미래에는 자유로워질 수 없다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">조동사 cannot (불가능)</span> / ▶ <span class="label-ex">cannot be free</span> / ★ <span class="label-pt">'~할 수 없다'의 강한 부정</span></div>
+              <div class="gram-item">◆ <span class="label-name">대조 구조 (in the future ↔ now)</span> / ▶ <span class="label-ex">in the future ... only be free now (다음 문장)</span> / ★ <span class="label-pt">시간(future) vs 현재(now)의 대조가 본문 핵심 메시지</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑧</span><strong style="color:#1a2744;">Sentence 8</strong></div>
+            <div class="sent-en">Presence is the key to freedom, so you can only be free now.</div>
+            <div class="sent-slash">Presence is the key / to freedom, / so you can only be free / now.</div>
+            <div class="sent-ko">현존이 열쇠이다 / 자유의 / 그래서 너는 자유로울 수 있다 / 오직 지금. → 현존(Presence, 지금 이 순간에 깨어있음)이 자유의 열쇠이므로, 너는 오직 지금 이 순간에만 자유로워질 수 있다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">the key to + 명사</span> / ▶ <span class="label-ex">the key to freedom</span> / ★ <span class="label-pt">'~에 대한 열쇠/비결'. 전치사 to 사용에 주의 (key of X)</span></div>
+              <div class="gram-item">◆ <span class="label-name">결과의 접속사 so</span> / ▶ <span class="label-ex">..., so you can only be free now</span> / ★ <span class="label-pt">'그래서, 그러므로'. 앞 절이 원인, 뒤 절이 결과</span></div>
+              <div class="gram-item">◆ <span class="label-name">부사 only의 위치</span> / ▶ <span class="label-ex">can only be free now</span> / ★ <span class="label-pt">조동사 뒤+본동사 앞에 위치. 'now만'을 한정</span></div>
+            </div>
+          </div>
+
+          <div class="sent-block">
+            <div><span class="sent-num">⑨</span><strong style="color:#1a2744;">Sentence 9</strong></div>
+            <div class="sent-en">It is natural to believe that suffering is caused by helplessness in certain circumstances, but in reality, the fundamental source of unhappiness is a failure to live in the present.</div>
+            <div class="sent-slash">It is natural / to believe / that suffering is caused / by helplessness / in certain circumstances, / but in reality, / the fundamental source / of unhappiness / is a failure / to live in the present.</div>
+            <div class="sent-ko">자연스럽다 / 믿는 것이 / 고통이 야기된다고 / 무기력함에 의해 / 어떤 상황에서의 / 그러나 실제로는 / 근본적인 원천은 / 불행의 / 실패이다 / 현재를 사는 것에 대한. → 어떤 상황에서의 무기력함이 고통의 원인이라고 믿는 것은 자연스럽지만, 실제로 불행의 근본적인 원천은 '현재를 살지 못하는 것'이다.</div>
+            <div class="gram-list">
+              <div class="gram-item">◆ <span class="label-name">가주어 It - 진주어 to부정사</span> / ▶ <span class="label-ex">It is natural to believe ...</span> / ★ <span class="label-pt">It is + 형용사 + to V 구문</span></div>
+              <div class="gram-item">◆ <span class="label-name">대조의 but + in reality</span> / ▶ <span class="label-ex">..., but in reality, the fundamental source ...</span> / ★ <span class="label-pt">'그러나 실제로는'. 통념(believe)과 실재(reality)의 대조 → 글의 결론 신호</span></div>
+              <div class="gram-item">◆ <span class="label-name">to부정사의 형용사적 용법</span> / ▶ <span class="label-ex">a failure to live in the present</span> / ★ <span class="label-pt">앞 명사 failure를 수식. '~하는 것에 대한 실패'</span></div>
+              <div class="gram-item">◆ <span class="label-name">수동태 + by행위자</span> / ▶ <span class="label-ex">suffering is caused by helplessness</span> / ★ <span class="label-pt">'고통이 무기력함에 의해 야기된다'. 통념 진술</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ③ 핵심단어 및 표현 -->
+        <div class="pane" id="p2-word">
+          <h3 class="section-title">③ 핵심단어 및 표현 (Key Vocabulary)</h3>
+          <div class="word-list">
+            <div class="word-item"><span class="word-en">suffering</span><span class="word-ko">고통</span><span class="word-pos">n.</span><span class="word-deriv">suffer (v.)</span></div>
+            <div class="word-item"><span class="word-en">adversity</span><span class="word-ko">역경, 고난</span><span class="word-pos">n.</span><span class="word-deriv">adverse (adj.)</span></div>
+            <div class="word-item"><span class="word-en">conventional viewpoint</span><span class="word-ko">통상적 관점</span><span class="word-pos">n.phr.</span><span class="word-deriv">convention (n.), conventionally (adv.)</span></div>
+            <div class="word-item"><span class="word-en">confront</span><span class="word-ko">직면하다, 맞서다</span><span class="word-pos">v.</span><span class="word-deriv">confrontation (n.)</span></div>
+            <div class="word-item"><span class="word-en">malfunction</span><span class="word-ko">오작동, 기능 이상</span><span class="word-pos">n./v.</span><span class="word-deriv">function (n./v.) ↔ malfunction</span></div>
+            <div class="word-item"><span class="word-en">attachment</span><span class="word-ko">집착, 애착</span><span class="word-pos">n.</span><span class="word-deriv">attach (v.), attached (adj.)</span></div>
+            <div class="word-item"><span class="word-en">denial</span><span class="word-ko">부정, 부인</span><span class="word-pos">n.</span><span class="word-deriv">deny (v.)</span></div>
+            <div class="word-item"><span class="word-en">interchangeable</span><span class="word-ko">상호 교환 가능한</span><span class="word-pos">adj.</span><span class="word-deriv">interchange (v./n.), exchange</span></div>
+            <div class="word-item"><span class="word-en">perceived</span><span class="word-ko">인식된, 인지된</span><span class="word-pos">adj.</span><span class="word-deriv">perceive (v.), perception (n.)</span></div>
+            <div class="word-item"><span class="word-en">miraculously</span><span class="word-ko">기적적으로</span><span class="word-pos">adv.</span><span class="word-deriv">miracle (n.), miraculous (adj.)</span></div>
+            <div class="word-item"><span class="word-en">conscious</span><span class="word-ko">의식적인, 자각하는</span><span class="word-pos">adj.</span><span class="word-deriv">consciousness (n.) ↔ unconscious</span></div>
+            <div class="word-item"><span class="word-en">core</span><span class="word-ko">핵심, 중심</span><span class="word-pos">n.</span><span class="word-deriv">central (adj.)</span></div>
+            <div class="word-item"><span class="word-en">time-bound</span><span class="word-ko">시간에 묶인</span><span class="word-pos">adj.</span><span class="word-deriv">bound (adj.) — 묶인, 의무가 있는</span></div>
+            <div class="word-item"><span class="word-en">presence</span><span class="word-ko">현존, 존재함</span><span class="word-pos">n.</span><span class="word-deriv">present (adj./n.), presently (adv.)</span></div>
+            <div class="word-item"><span class="word-en">helplessness</span><span class="word-ko">무기력함</span><span class="word-pos">n.</span><span class="word-deriv">helpless (adj.), help (v./n.)</span></div>
+            <div class="word-item"><span class="word-en">fundamental</span><span class="word-ko">근본적인, 기본의</span><span class="word-pos">adj.</span><span class="word-deriv">fundamentally (adv.), fundament (n.)</span></div>
+          </div>
+        </div>
+
+        <!-- ④ 전문해석 -->
+        <div class="pane" id="p2-trans">
+          <h3 class="section-title">④ 전문해석 (Translation)</h3>
+          <div class="translation">
+            시간이 너의 고통이나 역경의 원인이라는 사실을 받아들이기는 어려울지도 모른다. 너는 그것들이 삶의 특정한 상황 때문에 생긴다고 믿으며, 통상적인 관점에서 보면 그 말은 사실이다. 그러나 마음의 근본적인 '문제 생성 오작동' — 다시 말해 과거와 미래에 대한 마음의 집착, 그리고 '지금'의 부정 — 에 직면하기 전까지는, 어떤 역경이든 사실상 서로 바꿔치기 가능할 뿐이다. 설령 오늘 너의 모든 문제, 즉 고통이나 불행의 인지된 원인이 기적적으로 사라진다 해도, 만약 네가 더 '현재'에 머물거나 더 의식적이 되어 있지 않다면, 너는 곧 비슷한 종류의 문제와 고통의 원인을 다시 떠안은 자신을 발견하게 될 것이다 — 마치 네가 어디로 가든 따라다니는 먹구름처럼. 궁극적으로 단 하나의 문제가 존재하며, 그것은 우리 정신 작용의 핵심에 자리잡고 있다. 바로 '시간에 매여 있는 마음' 그 자체이다. 시간 속에는 답이 없다. 미래에는 자유로워질 수 없다. 현존(Presence, 지금 이 순간에 깨어있음)이 자유의 열쇠이므로, 우리는 오직 지금 이 순간에만 자유로울 수 있다. 어떤 상황에서의 무기력함이 고통의 원인이라고 믿는 것은 자연스럽지만, 실제로 불행의 근본적인 원천은 '현재를 살지 못하는 것'이다.
+          </div>
+        </div>
+
+        <!-- ⑤ 주제와 요지 -->
+        <div class="pane" id="p2-topic">
+          <h3 class="section-title">⑤ 주제와 요지 (Topic & Main Idea)</h3>
+
+          <div class="topic-card">
+            <h3>주제 (Topic)</h3>
+            <p>고통과 불행의 진짜 원인 — 외부 상황이 아닌 <strong>'시간에 묶인 마음(time-bound mind)'</strong></p>
+          </div>
+
+          <div class="topic-card">
+            <h3>요지 (Main Idea)</h3>
+            <p>우리는 흔히 외부 상황이 고통의 원인이라고 믿지만, 실제 근본 원인은 과거와 미래에 집착하고 '지금'을 부정하는 마음의 오작동이다. 따라서 자유와 행복의 열쇠는 '현재에 머무는 것(Presence)'이다.</p>
+          </div>
+
+          <div class="topic-card">
+            <h3>구조 흐름 (Structure)</h3>
+            <div class="struct-flow">
+              <div class="struct-step"><span class="step-label">[통념 제시]</span>사람들은 고통이 삶의 '특정 상황' 때문이라고 믿는다 — 통상적 관점에서는 사실</div>
+              <div class="struct-step"><span class="step-label">[반박·전환]</span>그러나 진짜 원인은 마음의 오작동 — 과거·미래 집착과 '지금'의 부정</div>
+              <div class="struct-step"><span class="step-label">[근거 예시]</span>모든 문제가 사라져도 의식 상태가 변하지 않으면 비슷한 문제가 다시 따라온다 (먹구름 비유)</div>
+              <div class="struct-step"><span class="step-label">[결론·주장]</span>유일한 문제는 '시간에 묶인 마음' / 자유는 미래가 아닌 지금에 있음 (Presence = 자유의 열쇠)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ⑥ 배경지식 -->
+        <div class="pane" id="p2-bg">
+          <h3 class="section-title">⑥ 배경지식 (Background Knowledge)</h3>
+
+          <div class="bg-card">
+            <h3>에크하르트 톨레(Eckhart Tolle)와 'The Power of Now'</h3>
+            <p>이 지문의 사상적 배경은 현대 영적 작가 에크하르트 톨레의 베스트셀러 <em>The Power of Now</em>(1997)이다. 그는 인간의 고통이 외부 사건이 아니라 '과거를 후회하고 미래를 걱정하는 마음의 습관'에서 비롯된다고 주장하며, '지금 이 순간(Now)'에 깨어 있는 것을 영적 자유의 핵심으로 제시했다.</p>
+          </div>
+
+          <div class="bg-card">
+            <h3>'시간에 묶인 마음(time-bound mind)'이란?</h3>
+            <p>'시간에 묶인'은 단지 시계의 시간이 아니라, <strong>심리적 시간(psychological time)</strong>에 갇힌 상태를 뜻한다. 과거의 후회·원망과 미래의 불안·기대 사이를 끊임없이 오가며 '지금'을 놓치는 마음. 톨레에 따르면 시계의 시간(clock time)은 일을 처리하기 위해 필요하지만, 심리적 시간은 불필요한 고통을 만들어낸다.</p>
+          </div>
+
+          <div class="bg-card">
+            <h3>현존(Presence)과 마음챙김(Mindfulness)</h3>
+            <p>'현존'은 동양 명상 전통(특히 선불교의 '지금-여기')과 깊이 연결된 개념이다. 최근 심리학에서는 이를 <strong>마음챙김(Mindfulness)</strong>으로 발전시켜 우울증·불안장애 치료에 적용하고 있다. 카밧진(Jon Kabat-Zinn)의 MBSR 프로그램은 임상적으로 그 효과가 입증되어, 본문이 말하는 'Presence = 자유의 열쇠'를 현대 과학이 뒷받침하는 셈이다.</p>
+          </div>
+
+          <div class="bg-card">
+            <h3>왜 '먹구름' 비유인가?</h3>
+            <p>본문의 'a dark cloud that follows you wherever you go'는 영어권에 잘 알려진 관용 표현이다. 환경을 바꿔도 자신의 내면이 바뀌지 않으면 같은 문제가 따라온다는 통찰을 시각화한 것. 한국어 속담 '어디 가나 그 모양 그 꼴'이나 라틴어 격언 <em>Caelum non animum mutant qui trans mare currunt</em>('바다를 건너는 사람은 하늘만 바꿀 뿐 영혼은 바꾸지 못한다' — 호라티우스)와도 통한다.</p>
+          </div>
+        </div>
+
+        <!-- ⑦ 변형문제 -->
+        <div class="pane" id="p2-quiz">
+          <h3 class="section-title">⑦ 변형문제 (Practice Questions)</h3>
+
+          <!-- Q1 주제추론 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[1번]</span>다음 글의 주제로 가장 적절한 것은?</div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q2-1', this, false)">① 인간이 겪는 다양한 역경의 사회적 원인 분석</button>
+              <button class="opt-btn" onclick="check('q2-1', this, false)">② 미래에 대한 계획이 행복에 미치는 긍정적 영향</button>
+              <button class="opt-btn" onclick="check('q2-1', this, true)">③ 고통의 진짜 원인으로서의 시간에 묶인 마음과 현존의 가치</button>
+              <button class="opt-btn" onclick="check('q2-1', this, false)">④ 과거의 경험이 현재의 정체성 형성에 기여하는 방식</button>
+              <button class="opt-btn" onclick="check('q2-1', this, false)">⑤ 무기력함을 극복하기 위한 구체적 행동 전략</button>
+            </div>
+            <div class="feedback" id="fb-q2-1">정답: ③ / 본문 전체는 고통의 원인이 외부 상황이 아닌 '시간에 묶인 마음'이며, 현존(Presence)이 자유의 열쇠라는 주장을 펼친다.</div>
+            <button class="reset-btn" onclick="resetQuiz('q2-1')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q2 빈칸추론 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[2번]</span>다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+            <div class="quiz-passage">
+              There is no answer in time. You cannot be free in the future. ____________ is the key to freedom, so you can only be free now.
+            </div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q2-2', this, false)">① Memory</button>
+              <button class="opt-btn" onclick="check('q2-2', this, false)">② Expectation</button>
+              <button class="opt-btn" onclick="check('q2-2', this, true)">③ Presence</button>
+              <button class="opt-btn" onclick="check('q2-2', this, false)">④ Helplessness</button>
+              <button class="opt-btn" onclick="check('q2-2', this, false)">⑤ Adversity</button>
+            </div>
+            <div class="feedback" id="fb-q2-2">정답: ③ / 'be free now'와 직접 연결되는 개념은 Presence(현존). 본문의 핵심어이다.</div>
+            <button class="reset-btn" onclick="resetQuiz('q2-2')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q3 어법 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[3번]</span>다음 밑줄 친 부분 중 어법상 <strong>틀린</strong> 것은?</div>
+            <div class="quiz-passage">
+              You may find ① <u>it</u> hard ② <u>to accept</u> that time is the cause of your suffering. Even if all your problems ③ <u>were</u> miraculously removed today, if you ④ <u>have not become</u> more present, you would soon discover yourself with a similar set of problems, like a dark cloud ⑤ <u>that</u> follows you wherever you go.
+            </div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q2-3', this, false)">①</button>
+              <button class="opt-btn" onclick="check('q2-3', this, false)">②</button>
+              <button class="opt-btn" onclick="check('q2-3', this, false)">③</button>
+              <button class="opt-btn" onclick="check('q2-3', this, true)">④</button>
+              <button class="opt-btn" onclick="check('q2-3', this, false)">⑤</button>
+            </div>
+            <div class="feedback" id="fb-q2-3">정답: ④ / 혼합 가정법 구조에서 과거사실 반대 if절은 had p.p.를 써야 하므로 have not become → had not become.</div>
+            <button class="reset-btn" onclick="resetQuiz('q2-3')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q4 내용일치 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[4번]</span>다음 글의 내용과 일치하지 <strong>않는</strong> 것은?</div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q2-4', this, false)">① 통상적 관점에서 고통은 삶의 특정 상황에 의해 야기된다.</button>
+              <button class="opt-btn" onclick="check('q2-4', this, false)">② 마음은 과거·미래에 집착하고 '지금'을 부정하는 오작동을 한다.</button>
+              <button class="opt-btn" onclick="check('q2-4', this, false)">③ 의식 상태가 바뀌지 않으면 유사한 문제가 다시 따라온다.</button>
+              <button class="opt-btn" onclick="check('q2-4', this, true)">④ 미래에 자유를 얻기 위해 현재의 고통을 견뎌야 한다.</button>
+              <button class="opt-btn" onclick="check('q2-4', this, false)">⑤ 불행의 근본적 원천은 '현재를 살지 못하는 것'이다.</button>
+            </div>
+            <div class="feedback" id="fb-q2-4">정답: ④ / 본문은 'You cannot be free in the future. ... you can only be free now'라고 명시한다. 미래가 아닌 지금 자유로워질 수 있다.</div>
+            <button class="reset-btn" onclick="resetQuiz('q2-4')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- Q5 순서배열 -->
+          <div class="quiz-block">
+            <div class="quiz-q"><span class="qnum">[5번]</span>주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+            <div class="quiz-passage">
+              <strong>[주어진 글]</strong> You may find it hard to accept that time is the cause of your suffering or adversity. You believe they are caused by specific situations in your life, and seen from a conventional viewpoint, this is true.<br><br>
+              <strong>(A)</strong> Even if all your problems were miraculously removed for you today, if you had not become more present, you would soon discover yourself with a similar set of problems, like a dark cloud that follows you wherever you go.<br><br>
+              <strong>(B)</strong> But until you have confronted the basic problem-making malfunction of the mind — its attachment to past and future and denial of the Now — adversities are actually interchangeable.<br><br>
+              <strong>(C)</strong> Ultimately, there is only one problem, and it lies at the core of our mental processes: the time-bound mind itself. Presence is the key to freedom, so you can only be free now.
+            </div>
+            <div class="quiz-options">
+              <button class="opt-btn" onclick="check('q2-5', this, false)">① (A) - (B) - (C)</button>
+              <button class="opt-btn" onclick="check('q2-5', this, false)">② (A) - (C) - (B)</button>
+              <button class="opt-btn" onclick="check('q2-5', this, true)">③ (B) - (A) - (C)</button>
+              <button class="opt-btn" onclick="check('q2-5', this, false)">④ (B) - (C) - (A)</button>
+              <button class="opt-btn" onclick="check('q2-5', this, false)">⑤ (C) - (B) - (A)</button>
+            </div>
+            <div class="feedback" id="fb-q2-5">정답: ③ / 통념(주어진 글) → But으로 반박·진짜 원인 제시(B) → 구체적 부연(A: 먹구름 비유) → 결론·주장(C: 현존이 자유의 열쇠) 순서.</div>
+            <button class="reset-btn" onclick="resetQuiz('q2-5')">↺ 다시 풀기</button>
+          </div>
+
+          <!-- 서술형 1 -->
+          <div class="essay-block">
+            <div class="essay-q"><span class="qnum">[서술형 1]</span>다음 빈칸에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+            <div class="essay-condition">조건: 각 빈칸에 본문의 단어를 그대로 사용할 것 (어형 변형 금지).</div>
+            <div class="quiz-passage">
+              The author argues that the true cause of suffering is not external circumstances but the ___(1)___-bound mind. Therefore, ___(2)___ is the key to freedom — we can only be free now.
+            </div>
+            <textarea class="essay-input" id="ans2-1" placeholder="(1) ___________  (2) ___________"></textarea>
+            <div class="essay-actions">
+              <button class="essay-btn" onclick="toggleAns('ans2-1')">모범답안 보기</button>
+              <button class="essay-btn secondary" onclick="clearAns('ans2-1')">입력 지우기</button>
+            </div>
+            <div class="essay-answer" id="show-ans2-1">
+              <span class="ans-label">▼ 모범답안</span>
+              (1) <strong>time</strong> &nbsp;&nbsp; (2) <strong>Presence</strong><br>
+              <span style="font-size:13px; color:#666;">해설: 본문 'the time-bound mind itself'와 'Presence is the key to freedom'에서 직접 도출된다.</span>
+            </div>
+          </div>
+
+          <!-- 서술형 2 -->
+          <div class="essay-block">
+            <div class="essay-q"><span class="qnum">[서술형 2]</span>본문에서 글쓴이가 말하는 마음의 '문제 만드는 오작동(problem-making malfunction of the mind)'의 두 가지 양상을 우리말로 구체적으로 서술하시오.</div>
+            <div class="essay-condition">조건: 두 가지 양상을 모두 포함하여 한 문장으로 작성할 것.</div>
+            <textarea class="essay-input" id="ans2-2" placeholder="여기에 답안을 작성하세요..."></textarea>
+            <div class="essay-actions">
+              <button class="essay-btn" onclick="toggleAns('ans2-2')">모범답안 보기</button>
+              <button class="essay-btn secondary" onclick="clearAns('ans2-2')">입력 지우기</button>
+            </div>
+            <div class="essay-answer" id="show-ans2-2">
+              <span class="ans-label">▼ 모범답안</span>
+              과거와 미래에 대한 <strong>집착(attachment)</strong>, 그리고 <strong>'지금'에 대한 부정(denial of the Now)</strong>의 두 가지 양상이다.
+            </div>
+          </div>
+
+          <!-- 서술형 3 -->
+          <div class="essay-block">
+            <div class="essay-q"><span class="qnum">[서술형 3]</span>본문에서 글쓴이가 외부 상황이 바뀌어도 고통이 사라지지 않는다는 점을 비유적으로 표현한 영어 표현을 본문에서 찾아 그대로 쓰고, 그 의미를 우리말로 풀이하시오.</div>
+            <div class="essay-condition">조건: 본문 표현(영어) + 우리말 풀이.</div>
+            <textarea class="essay-input" id="ans2-3" placeholder="영어 표현: ____________________ / 의미: ____________________"></textarea>
+            <div class="essay-actions">
+              <button class="essay-btn" onclick="toggleAns('ans2-3')">모범답안 보기</button>
+              <button class="essay-btn secondary" onclick="clearAns('ans2-3')">입력 지우기</button>
+            </div>
+            <div class="essay-answer" id="show-ans2-3">
+              <span class="ans-label">▼ 모범답안</span>
+              <strong>영어 표현:</strong> like a dark cloud that follows you wherever you go<br>
+              <strong>의미:</strong> 외부의 문제가 사라져도 마음의 상태가 바뀌지 않으면 비슷한 고통이 마치 '어디를 가든 따라다니는 먹구름'처럼 계속 따라온다는 의미. 즉, 고통의 근원은 외부가 아니라 내면(시간에 묶인 마음)에 있음을 비유적으로 표현한 것이다.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function showPassage(n, el) {
+  // 사이드바 active 처리
+  var lis = document.querySelectorAll('.passage-nav li');
+  for (var i=0; i<lis.length; i++) { lis[i].className = lis[i].className.replace(' active','').replace('active',''); }
+  if (el) { el.className = el.className + ' active'; }
+
+  // 패널 전환
+  var panels = document.querySelectorAll('.panel');
+  for (var j=0; j<panels.length; j++) {
+    panels[j].className = 'panel';
+  }
+  var target = document.getElementById('panel-' + n);
+  if (target) { target.className = 'panel active'; }
+
+  // 모바일 사이드바 닫기
+  var sb = document.getElementById('sidebar');
+  if (sb && window.innerWidth <= 900) { sb.className = 'sidebar'; }
+
+  // 스크롤 맨 위로
+  window.scrollTo(0, 0);
+}
+
+function showTab(panelId, paneId, btn) {
+  // 탭 버튼 active
+  var panel = document.getElementById(panelId);
+  if (!panel) return;
+  var btns = panel.querySelectorAll('.tab-btn');
+  for (var i=0; i<btns.length; i++) { btns[i].className = btns[i].className.replace(' active','').replace('active',''); btns[i].className = 'tab-btn'; }
+  if (btn) { btn.className = 'tab-btn active'; }
+
+  // 페인 전환
+  var panes = panel.querySelectorAll('.pane');
+  for (var j=0; j<panes.length; j++) { panes[j].className = 'pane'; }
+  var pane = document.getElementById(paneId);
+  if (pane) { pane.className = 'pane active'; }
+}
+
+function check(qId, btn, isCorrect) {
+  // 같은 문항의 모든 버튼 비활성화
+  var parent = btn.parentElement;
+  var opts = parent.querySelectorAll('.opt-btn');
+  for (var i=0; i<opts.length; i++) {
+    opts[i].disabled = true;
+  }
+
+  if (isCorrect) {
+    btn.className = 'opt-btn correct';
+  } else {
+    btn.className = 'opt-btn wrong';
+    // 정답 찾아서 표시
+    for (var k=0; k<opts.length; k++) {
+      // onclick에 true가 들어있는 버튼이 정답
+      var oc = opts[k].getAttribute('onclick') || '';
+      if (oc.indexOf(', true)') > -1) {
+        opts[k].className = 'opt-btn correct';
+      }
+    }
+  }
+
+  // 피드백 표시
+  var fb = document.getElementById('fb-' + qId);
+  if (fb) { fb.className = 'feedback show'; }
+}
+
+function resetQuiz(qId) {
+  var fb = document.getElementById('fb-' + qId);
+  if (!fb) return;
+  var quizBlock = fb.parentElement;
+  var opts = quizBlock.querySelectorAll('.opt-btn');
+  for (var i=0; i<opts.length; i++) {
+    opts[i].className = 'opt-btn';
+    opts[i].disabled = false;
+  }
+  fb.className = 'feedback';
+}
+
+function toggleAns(ansId) {
+  var box = document.getElementById('show-' + ansId);
+  if (!box) return;
+  if (box.className.indexOf('show') > -1) {
+    box.className = 'essay-answer';
+  } else {
+    box.className = 'essay-answer show';
+  }
+}
+
+function clearAns(ansId) {
+  var ta = document.getElementById(ansId);
+  if (ta) { ta.value = ''; ta.focus(); }
+}
+
+function toggleSidebar() {
+  var sb = document.getElementById('sidebar');
+  if (!sb) return;
+  if (sb.className.indexOf('open') > -1) {
+    sb.className = 'sidebar';
+  } else {
+    sb.className = 'sidebar open';
+  }
+}
+</script>
+
+</body>
+</html>
